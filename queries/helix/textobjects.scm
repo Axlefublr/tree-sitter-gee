@@ -15,3 +15,63 @@
 (codeblock) @class.around
 (inner_codeblock) @class.inside
 (paragraph) @entry.inside @entry.around
+
+(code
+  (inner_code) @parameter.inside
+) @parameter.around
+
+(reference
+  (inner_reference) @parameter.inside
+) @parameter.around
+
+(bold
+  (inner_bold) @parameter.inside
+) @parameter.around
+
+(italic
+  (inner_italic) @parameter.inside
+) @parameter.around
+
+(italibold
+  (inner_italibold) @parameter.inside
+) @parameter.around
+
+(strikethrough
+  (inner_strikethrough) @parameter.inside
+) @parameter.around
+
+(triangle
+  (inner_triangle) @parameter.inside
+) @parameter.around
+
+(bracket
+  (inner_bracket) @parameter.inside
+) @parameter.around
+
+(typed_triangle
+  (triangle
+    (inner_triangle)
+  )
+  [
+    (attached_type
+      [(type) (value)] @comment.inside)
+    (value) @comment.inside
+  ] @comment.around
+)
+
+(typed_bracket
+  (bracket
+    (inner_bracket)
+  )
+  [
+    (attached_type
+      [(type) (value)] @comment.inside)
+    (value) @comment.inside
+  ] @comment.around
+)
+
+(type_expression
+  (type) @parameter.inside) @parameter.around
+
+(return_expression
+  (type) @parameter.inside) @parameter.around
