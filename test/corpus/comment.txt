@@ -1,0 +1,79 @@
+===============
+comment
+===============
+@@ comment
+
+---------------
+
+(source_file
+  (comment))
+
+===============
+comment mix paragraph
+===============
+paragraph
+@@ comment
+paragraph
+
+---------------
+
+(source_file
+  (paragraph)
+  (comment)
+  (paragraph))
+
+===============
+comment merged
+===============
+@@ comment
+@@ comment
+
+---------------
+
+(source_file
+  (comment))
+
+===============
+comment merged mix paragraph
+===============
+paragraph
+@@ comment
+@@ comment
+paragraph
+
+---------------
+
+(source_file
+  (paragraph)
+  (comment)
+  (paragraph))
+
+===============
+comment space required
+===============
+@@not comment
+
+---------------
+
+(source_file
+  (paragraph))
+
+===============
+comment must start line
+===============
+word @@ not comment
+
+---------------
+
+(source_file
+  (paragraph))
+
+===============
+comment indented
+===============
+  @@ comment
+
+---------------
+
+(source_file
+  (comment))

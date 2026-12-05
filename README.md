@@ -153,6 +153,66 @@ Unless you're currently on some markup, a paragraph is the lowest “level” so
 So you can treesitter sibling move by gee paragraphs *semantically*, instead of necessarily by blank like separated paragraphs your editor probably provides.
 Very useful if you like to squish things together.
 
+## comment
+```
+@@ comment
+```
+In a *programming* language, you use comments to talk freely about the *meaning* that your other text (code) has.
+But in a markup language, things mostly don't have a semantical meaning — they're just words.
+And to escape things with semantical meaning, you'll be using inline code and references anyway.
+
+If you want to express an *aside*, you have much better options: a `()` linguistical expression 🧐, a footnote (that I sometimes do manually by inserting ¹²³ etc), extra (indented) line that belongs to the one right above, etc.
+You have a lot more flexibility for how to express an aside, so a comment no longer needs to fulfill that purpose.
+
+This is why in gee, there are no *trailing* comments: either the entire line is a comment, or it is not. \
+`@@comment` is ugly, and so a space after `@@` is required: `@@ comment` \
+Thanks to these two rules, you avoid `@@` fucking you over in spots that you don't anticipate.
+
+If a `@@` is in an inline code, it necessarily didn't start the line, so you don't have to worry about it becoming a comment.
+And overall, `@@` appearing anywhere else on the line other than the start, ensures that you don't have to worry about it becoming special. \
+Not like I see `@@` in literal text much at all, but a questionably useful feature being semantically free I find to be important.
+
+Okay so what is it useful for?
+
+As I work on some project, I like to write out my ideas as I think about them: expanding the working memory of my brain by having “swap”, via a file. Helps to focus on each individual puzzle. \
+The writing is pretty *messy*, and as I figure things out, some thoughts become deprecated.
+But again: I'm (at least trying to be) in my flow state, so it quickly becomes hard to track which thoughts are deprecated and which are not. \
+I'm not quite ready to give the attention to figure out what I can safely delete, and what still has some value to it, and should stay.
+
+Therefore! I comment out thoughts that *seem* deprecated, but I don't have the mental capacity to decide if they truly are, *right now* — as a hint to myself that “this probably doesn't matter, but check it again later”.
+And boom! I get to focus on things I'm surer are relevant.
+
+So, comments are a pre-deletion step.
+
+Another usecase I have for comments is detailed [in this blog post](https://axlefublr.github.io/consider-sorting) — it's the one singular behavioral semantic I may encounter in gee, that I actively want to hide away from my vision.
+
+---
+
+A lot of, maybe even all other things in gee, have some sort of `inner_` element: to make it easy for you to edit the child of some parent structure (like contents of an italic for example) via treesitter navigation.
+This is because you are editing significant text! :]
+
+However a comment is not significant text — that's why you commented it out. So if you're trying to edit the insides of it, you proooobably wanna **un**comment it out regardless. \
+And that's why there *isn't* an inner element for comments.
+Rather than being able to treesitter select `comment` in `@@ comment`, `@@ comment` is its own entire thing.
+
+I went one step further, actually.
+You may have noticed it already, that a comment section after the *paragraph* section is a little weird; but it's intentional 😈 \
+Comment lines are grouped together in the exact same way that paragraphs are! In this text ↓
+```
+@@ comment line one
+@@ comment line two
+```
+, if you try to treesitter select parent, you will select not just the first line, but *both* of them.
+
+The thinking for this is that
+1. selecting an individual line is already easy, but more precisely *not needed*: your “toggle comment” hotkey should not need you to select the line to begin with, and yes you should have a toggle comment hotkey.
+2. in the, like, *one* usecase of “deprecated thoughts”, you probably want to de-comment a whole chunk at once
+
+And ② in particular is very frequently a MASSIVE pain in the treesitters of other languages: line comments are necessarily separate, and to select them all, you kinda just have to sigh, give up, and line-select them like a cavewoman.
+
+Lastly, comments don't support *any* markup inside of them: everything is completely raw.
+As, again, if you want markup there, it's probably because that content is at least a little significant, and therefore you should probably uncomment it (as for *significant* text, you gain better treesitter navigation and selection options)
+
 ## codeblock
 This will be a little hard to show here in *markdown*, lol. I can't exactly put a codeblock in a codeblock.
 But thankfully the usual syntax is 1:1 like it is in markdown.
@@ -267,7 +327,7 @@ Doing `<.>:bool` is viable and is something I sometimes do, but only makes sense
 But here it's just a waste of space and later mental processing. So I can just say `≕bool` and boom!
 
 ## semantic operator
-Last thing. These characters: `↔`, `↕`, `⥯`, `⇌`, `⇇`, `⇊`, `⇈`, `⇉` are highlighted specially when outside of markup. \
+These characters: `↔`, `↕`, `⥯`, `⇌`, `⇇`, `⇊`, `⇈`, `⇉` are highlighted specially when outside of markup. \
 As the name implies, I use these characters with specific semantics that I want to stand out on a glance.
 
 `⥯`, `⇌` is the “syntax sugar operator” — when two different things are different syntax to express the same thing. \

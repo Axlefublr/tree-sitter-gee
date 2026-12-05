@@ -15,18 +15,25 @@
 (semantic_operator) @operator.markup
 (return_operator) @operator.markup
 (nulling_operator) @operator.markup
+
 (italic) @markup.italic
 (bold) @markup.bold
 (italibold) @markup.italicbold
 (strikethrough) @markup.strikethrough
+
 (bracket "[" @punctuation.delimiter . (inner_bracket) @markup.loose . "]" @punctuation.delimiter)
 (triangle "<" @punctuation.delimiter . (inner_triangle) @markup.strict . ">" @punctuation.delimiter)
+
 (type (type_word) @type)
 (typed_bracket (bracket) . "≔" @operator.markup)
 (typed_triangle (triangle) . "≔" @operator.markup)
 (attached_type (type (type_word) @type) . "≔" @operator.markup)
+
 (reference (inner_reference) @markup.reference)
 (code (inner_code) @markup.raw.inline .)
 (code "`" @comment . (inner_code) . "`" @comment . (language_marker) @comment)
+
 (codeblock . (inner_codeblock) @markup.raw.block)
 (codeblock . (language_name) @comment)
+
+(comment) @comment.line

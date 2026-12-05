@@ -29,7 +29,7 @@ export default grammar({
   rules: {
     source_file: $ => repeat(choice($._separator, $._block)),
 
-    _block: $ => choice($.paragraph, $.codeblock, $.heading1, $.heading2, $.heading3, $.heading4, $.heading5, $.heading6),
+    _block: $ => choice($.paragraph, $.comment, $.codeblock, $.heading1, $.heading2, $.heading3, $.heading4, $.heading5, $.heading6),
 
     codeblock: $ => prec.right(choice(
       seq(
@@ -92,6 +92,10 @@ export default grammar({
     heading_title: $ => $._anything,
 
     inner_codeblock: $ => repeat1(choice($._anything, $._newline)),
+
+    comment: $ => prec.right(repeat1($._comment)),
+
+    _comment: _ => /[ \t]*@@ .*\n/,
 
     paragraph: $ => prec.right(repeat1($._line)),
 

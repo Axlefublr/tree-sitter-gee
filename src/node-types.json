@@ -87,6 +87,11 @@
     }
   },
   {
+    "type": "comment",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "heading1",
     "named": true,
     "fields": {},
@@ -739,6 +744,10 @@
       "types": [
         {
           "type": "codeblock",
+          "named": true
+        },
+        {
+          "type": "comment",
           "named": true
         },
         {
