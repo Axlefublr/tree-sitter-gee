@@ -82,12 +82,12 @@ export default grammar({
     heading2_line: _ => token(seq(/[ \t]*/, '━━')),
     heading1_line: _ => token(seq(/[ \t]*/, '━')),
 
-    heading6_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $._separator))),
-    heading5_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $.heading6, $._separator))),
-    heading4_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $.heading5, $.heading6, $._separator))),
-    heading3_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $.heading4, $.heading5, $.heading6, $._separator))),
-    heading2_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $.heading3, $.heading4, $.heading5, $.heading6, $._separator))),
-    heading1_contents: $ => prec.right(repeat1(choice($.paragraph, $.codeblock, $.heading2, $.heading3, $.heading4, $.heading5, $.heading6, $._separator))),
+    heading6_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $._separator))),
+    heading5_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $.heading6, $._separator))),
+    heading4_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $.heading5, $.heading6, $._separator))),
+    heading3_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $.heading4, $.heading5, $.heading6, $._separator))),
+    heading2_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $.heading3, $.heading4, $.heading5, $.heading6, $._separator))),
+    heading1_contents: $ => prec.right(repeat1(choice($.paragraph, $.comment, $.codeblock, $.heading2, $.heading3, $.heading4, $.heading5, $.heading6, $._separator))),
 
     heading_title: $ => $._anything,
 

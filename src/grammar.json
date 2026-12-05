@@ -722,6 +722,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "comment"
+            },
+            {
+              "type": "SYMBOL",
               "name": "codeblock"
             },
             {
@@ -743,6 +747,10 @@
             {
               "type": "SYMBOL",
               "name": "paragraph"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "comment"
             },
             {
               "type": "SYMBOL",
@@ -771,6 +779,10 @@
             {
               "type": "SYMBOL",
               "name": "paragraph"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "comment"
             },
             {
               "type": "SYMBOL",
@@ -803,6 +815,10 @@
             {
               "type": "SYMBOL",
               "name": "paragraph"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "comment"
             },
             {
               "type": "SYMBOL",
@@ -839,6 +855,10 @@
             {
               "type": "SYMBOL",
               "name": "paragraph"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "comment"
             },
             {
               "type": "SYMBOL",
@@ -879,6 +899,10 @@
             {
               "type": "SYMBOL",
               "name": "paragraph"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "comment"
             },
             {
               "type": "SYMBOL",
