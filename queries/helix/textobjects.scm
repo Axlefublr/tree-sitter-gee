@@ -49,6 +49,7 @@
 ) @parameter.around
 
 (link) @parameter.around
+(inner_link_target) @comment.around @comment.inside
 
 (typed_triangle
   [
