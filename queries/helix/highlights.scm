@@ -24,6 +24,9 @@
 (bracket "[" @punctuation.delimiter . (inner_bracket) @markup.loose . "]" @punctuation.delimiter)
 (triangle "<" @punctuation.delimiter . (inner_triangle) @markup.strict . ">" @punctuation.delimiter)
 
+(link_title (inner_bracket) @markup.link.text)
+(inner_link_target) @markup.link.url
+
 (type (type_word) @type)
 (typed_bracket (bracket) . "≔" @operator.markup)
 (typed_triangle (triangle) . "≔" @operator.markup)
