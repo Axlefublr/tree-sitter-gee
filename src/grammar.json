@@ -1231,6 +1231,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "link"
+        },
+        {
+          "type": "SYMBOL",
           "name": "bracket"
         },
         {
@@ -1561,6 +1565,98 @@
           "value": "[^\\s]+"
         }
       }
+    },
+    "link": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "bracket"
+            },
+            "named": true,
+            "value": "link_title"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "link_target"
+          }
+        ]
+      }
+    },
+    "link_target": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": "("
+            }
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "inner_link_target"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "triangled_link_target"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "triangled_link_target": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "<"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "inner_link_target"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
+    },
+    "inner_link_target": {
+      "type": "PATTERN",
+      "value": "[^<>()]+"
     },
     "code": {
       "type": "PREC_RIGHT",

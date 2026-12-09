@@ -118,6 +118,7 @@ export default grammar({
       $.italic,
       $.code,
       $.reference,
+      $.link,
       $.bracket,
       $.typed_bracket,
       $.triangle,
@@ -147,6 +148,14 @@ export default grammar({
     _type_announcer: $ => token(prec(3, ':')),
     type_word: _ => token(prec(4, /\w+/)),
     value: _ => token(prec(3, /[^\s]+/)),
+
+    link: $ => prec.right(seq(
+      alias($.bracket, $.link_title),
+      $.link_target,
+    )),
+    link_target: $ => seq(token(prec(1, '(')), optional(choice($.inner_link_target, $.triangled_link_target)), ')'),
+    triangled_link_target: $ => seq('<', optional($.inner_link_target), '>'),
+    inner_link_target: _ => /[^<>()\s]+/,
 
     code: $ => prec.right(10, seq('`', choice(
       optional(seq('`', optional($.language_marker))),

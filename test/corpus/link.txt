@@ -1,0 +1,79 @@
+===============
+link
+===============
+[title](url)
+
+---------------
+
+(source_file
+  (paragraph
+    (link
+      (link_title
+        (inner_bracket))
+      (link_target
+        (inner_link_target)))))
+
+===============
+link empty
+===============
+[title]()
+
+---------------
+
+(source_file
+  (paragraph
+    (link
+      (link_title
+        (inner_bracket))
+      (link_target))))
+
+===============
+link triangled
+===============
+[title](<url>)
+
+---------------
+
+(source_file
+  (paragraph
+    (link
+      (link_title
+        (inner_bracket))
+      (link_target
+        (triangled_link_target
+          (inner_link_target))))))
+
+===============
+link triangled empty
+===============
+[title](<>)
+
+---------------
+
+(source_file
+  (paragraph
+    (link
+      (link_title
+        (inner_bracket))
+      (link_target
+        (triangled_link_target)))))
+
+===============
+link forced
+===============
+[title](
+
+---------------
+
+(source_file
+  (paragraph))
+
+===============
+link forced triangle
+===============
+[title](<
+
+---------------
+
+(source_file
+  (paragraph))

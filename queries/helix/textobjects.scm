@@ -48,27 +48,23 @@
   (inner_bracket) @parameter.inside
 ) @parameter.around
 
+(link) @parameter.around
+
 (typed_triangle
-  (triangle
-    (inner_triangle)
-  )
   [
     (attached_type
       [(type) (value)] @comment.inside)
     (value) @comment.inside
   ] @comment.around
-)
+) @parameter.around
 
 (typed_bracket
-  (bracket
-    (inner_bracket)
-  )
   [
     (attached_type
       [(type) (value)] @comment.inside)
     (value) @comment.inside
   ] @comment.around
-)
+) @parameter.around
 
 (type_expression
   (type) @parameter.inside) @parameter.around
